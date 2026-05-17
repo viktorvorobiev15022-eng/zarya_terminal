@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Терминал сотрудника колонии Заря-1</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="homeView" class="screen home-screen">
+        <div class="hero">
+          <h1>Терминал<br />сотрудника<br />колонии "Заря-1"</h1>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="showLoginBtn">Войти</button>
+            <button class="btn btn-ghost" id="showAdminBtn">Администратор</button>
+          </div>
+          <form class="access-panel hidden" id="loginForm">
+            <label for="accessCode">Код доступа</label>
+            <input id="accessCode" name="accessCode" autocomplete="off" />
+            <button class="btn btn-primary" type="submit">Войти</button>
+            <button class="btn btn-link" type="button" id="showFormBtn">
+              Нет кода? Заполнить анкету
+            </button>
+            <p class="form-note" id="loginMessage" aria-live="polite"></p>
+          </form>
+          <form class="access-panel hidden" id="adminForm">
+            <label for="adminCode">Код администратора</label>
+            <input id="adminCode" name="adminCode" autocomplete="off" type="password" />
+            <button class="btn btn-primary" type="submit">Войти</button>
+            <p class="form-note" id="adminMessage" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="deniedView" class="screen denied-screen hidden" aria-live="assertive">
+        <button class="btn btn-light denied-back" id="deniedBackBtn">Назад</button>
+        <h2>Доступ запрещен</h2>
+      </section>
+
+      <section id="questionnaireView" class="screen work-screen hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Новая анкета</p>
+            <h2>Регистрация сотрудника</h2>
+          </div>
+          <button class="btn btn-muted" id="formBackBtn">На главную</button>
+        </header>
+
+        <form class="questionnaire" id="questionnaireForm" novalidate>
+          <label>
+            ФИО
+            <input name="fio" autocomplete="name" />
+          </label>
+          <label>
+            Пол
+            <select name="gender">
+              <option value="">Выберите</option>
+              <option>Мужской</option>
+              <option>Женский</option>
+              <option>Другой</option>
+            </select>
+          </label>
+          <label>
+            Возраст
+            <input name="age" inputmode="numeric" type="number" min="1" />
+          </label>
+          <label>
+            Вес
+            <input name="weight" inputmode="decimal" type="number" min="1" />
+          </label>
+          <label>
+            Рост
+            <input name="height" inputmode="decimal" type="number" min="1" />
+          </label>
+          <label>
+            Род деятельности
+            <input name="occupation" />
+          </label>
+          <label class="wide">
+            Характер
+            <textarea name="character"></textarea>
+          </label>
+          <label class="wide">
+            Биография
+            <textarea name="bio"></textarea>
+          </label>
+          <label class="wide">
+            Профессиональные навыки
+            <textarea name="skills"></textarea>
+          </label>
+          <label class="wide">
+            Личные вещи
+            <textarea name="items"></textarea>
+          </label>
+          <div class="wide form-actions">
+            <button class="btn btn-primary" type="submit">Отправить анкету</button>
+            <p class="form-note" id="questionnaireMessage" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section id="dashboardView" class="screen dashboard-screen hidden">
+        <header class="topbar dashboard-topbar">
+          <div>
+            <p class="eyebrow" id="roleLabel">Сотрудник</p>
+            <h2 id="dashboardTitle">Терминал</h2>
+          </div>
+          <button class="btn btn-muted" id="logoutBtn">Выйти</button>
+        </header>
+
+        <div class="dashboard-layout">
+          <nav class="tabs" id="tabs">
+            <button class="tab active" data-tab="chat">Чат сотрудников</button>
+            <button class="tab" data-tab="requests">Запрос в администрации</button>
+            <button class="tab" data-tab="dossier">Моё досье</button>
+            <button class="tab admin-only hidden" data-tab="admin">Администрирование</button>
+          </nav>
+
+          <section class="panel active" id="chatPanel">
+            <div class="panel-head">
+              <h3>Чат сотрудников</h3>
+              <span id="chatCount">0 сообщений</span>
+            </div>
+            <div class="chat-list" id="chatList"></div>
+            <form class="inline-form" id="chatForm">
+              <input name="message" placeholder="Сообщение" autocomplete="off" />
+              <button class="btn btn-primary" type="submit">Отправить</button>
+            </form>
+          </section>
+
+          <section class="panel" id="requestsPanel">
+            <div class="panel-head">
+              <h3>Запрос в администрации</h3>
+              <span id="requestCount">0 запросов</span>
+            </div>
+            <form class="request-form" id="requestForm">
+              <label>
+                Тема
+                <input name="subject" />
+              </label>
+              <label>
+                Запрос
+                <textarea name="text"></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">Отправить запрос</button>
+              <p class="form-note" id="requestMessage" aria-live="polite"></p>
+            </form>
+            <h4>История запросов</h4>
+            <div class="list" id="requestHistory"></div>
+          </section>
+
+          <section class="panel" id="dossierPanel">
+            <div class="panel-head">
+              <h3>Моё досье</h3>
+              <span id="dossierStatus"></span>
+            </div>
+            <div class="dossier-grid" id="dossierGrid"></div>
+          </section>
+
+          <section class="panel admin-only hidden" id="adminPanel">
+            <div class="panel-head">
+              <h3>Администрирование</h3>
+              <span id="adminCounters"></span>
+            </div>
+            <div class="admin-columns">
+              <div>
+                <h4>Анкеты</h4>
+                <div class="list" id="adminApplications"></div>
+              </div>
+              <div>
+                <h4>Запросы</h4>
+                <div class="list" id="adminRequests"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
